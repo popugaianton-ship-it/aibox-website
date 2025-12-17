@@ -1,0 +1,140 @@
+"use client"
+
+import { motion } from "framer-motion"
+import { ArrowRight, Sparkles } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { useState } from "react"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+
+export function HeroSection() {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center px-6 py-20 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
+      
+      <div className="relative max-w-7xl mx-auto w-full">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center space-y-8"
+        >
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20"
+          >
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="text-sm font-medium text-foreground">ИИ для реального бизнеса</span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter"
+          >
+            <span className="bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-transparent">
+              Не эксперименты,
+            </span>
+            <br />
+            <span className="text-primary animate-text-shimmer bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-transparent">
+              а деньги
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
+          >
+            Оптимизируем процессы, сокращаем издержки и увеличиваем выручку с измеримым ROI
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
+            className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground"
+          >
+            <span className="font-mono">ритейл</span>
+            <span className="text-primary">·</span>
+            <span className="font-mono">e-commerce</span>
+            <span className="text-primary">·</span>
+            <span className="font-mono">FMCG</span>
+            <span className="text-primary">·</span>
+            <span className="font-mono">финтех</span>
+            <span className="text-primary">·</span>
+            <span className="font-mono">маркетплейсы</span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.9, duration: 0.5 }}
+          >
+            <Button
+              size="lg"
+              className="group text-lg px-8 py-6 bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-full shadow-2xl shadow-primary/50 hover:shadow-primary/70 transition-all duration-300"
+              onClick={() => setIsDialogOpen(true)}
+            >
+              Получить расчёт ROI
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.1, duration: 1 }}
+            className="pt-12 flex flex-col items-center gap-4"
+          >
+            <div className="text-xs text-muted-foreground font-mono">scroll для деталей</div>
+            <motion.div
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="w-6 h-10 border-2 border-primary/50 rounded-full flex items-start justify-center p-2"
+            >
+              <motion.div
+                animate={{ y: [0, 12, 0] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="w-1 h-2 bg-primary rounded-full"
+              />
+            </motion.div>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold">Расчёт ROI</DialogTitle>
+          </DialogHeader>
+          <form className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="company">Компания</Label>
+              <Input id="company" placeholder="Название компании" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input id="email" type="email" placeholder="your@email.com" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="kpi">Ключевые KPI</Label>
+              <Textarea id="kpi" placeholder="Опишите 2-3 ключевых показателя..." rows={4} />
+            </div>
+            <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold">
+              Отправить запрос
+            </Button>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </section>
+  )
+}
