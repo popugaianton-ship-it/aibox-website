@@ -33,20 +33,20 @@ export function HeroSection() {
             <span className="text-sm font-medium text-foreground">ИИ для реального бизнеса</span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter"
-          >
-            <span className="bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-transparent">
-              Не эксперименты,
-            </span>
-            <br className="sm:block hidden" />
-            <span className="text-primary animate-text-shimmer bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-transparent">
-              а деньги
-            </span>
-          </motion.h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+              className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter"
+            >
+              <span className="bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-transparent">
+                Технологии на страже
+              </span>
+              <br className="sm:block hidden" />
+              <span className="text-primary animate-text-shimmer bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-transparent">
+                вашей маржинальности
+              </span>
+            </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
