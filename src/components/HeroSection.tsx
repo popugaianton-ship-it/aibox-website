@@ -84,7 +84,7 @@ export function HeroSection() {
               className="group text-lg px-8 py-6 bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-full shadow-2xl shadow-primary/50 hover:shadow-primary/70 transition-all duration-300"
               onClick={() => setIsDialogOpen(true)}
             >
-              Получить расчёт ROI
+              Получить расчёт
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
           </motion.div>

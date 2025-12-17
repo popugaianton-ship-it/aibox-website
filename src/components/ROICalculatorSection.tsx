@@ -40,7 +40,7 @@ export function ROICalculatorSection() {
             onClick={() => setIsDialogOpen(true)}
           >
             <Calculator className="mr-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
-            Рассчитать мой ROI
+            Получить расчёт
           </Button>
         </motion.div>
 
