@@ -9,42 +9,50 @@ const products = [
   {
     icon: Database,
     title: "Работа с данными и аналитика",
-    description: "Безопасная работа с корпоративными данными",
+    description: "Разбираем ваши данные так, чтобы было понятно",
+    details: "Превращаем груды данных в понятную картину. Задаёте вопрос простым языком — получаете ответ.",
     features: [
-      "Локальная LLM-платформа (on-prem/гибрид)",
-      "NL-запросы к бизнес-данным",
-      "ETL и очистка данных",
+      "Вопросы к данным на обычном языке",
+      "Безопасное хранение внутри компании",
+      "Чистка и подготовка данных",
     ],
+    screenshot: "/screenshots/data-analytics.jpg",
   },
   {
     icon: MessageSquare,
     title: "Клиентский сервис и продажи",
-    description: "Автоматизация поддержки и увеличение конверсии",
+    description: "Помогаем клиентам быстрее, закрываем больше сделок",
+    details: "AI-помощник берёт на себя рутину: отвечает на вопросы, находит лучшие решения, подсказывает менеджерам.",
     features: [
-      "AI-ассистент для поддержки",
-      "Анализ обратной связи",
-      "Скоринг лидов и маршрутизация",
+      "Автоматические ответы клиентам 24/7",
+      "Сортировка и приоритизация обращений",
+      "Подсказки для менеджеров в реальном времени",
     ],
+    screenshot: "/screenshots/customer-service.jpg",
   },
   {
     icon: TrendingUp,
     title: "Операционная эффективность",
-    description: "Оптимизация процессов и снижение затрат",
+    description: "Меньше ручной работы — больше результата",
+    details: "Система прогнозирует спрос, оптимизирует склад, следит за конкурентами — вам остаётся только принять решение.",
     features: [
-      "Прогнозирование спроса",
-      "Оптимизация запасов",
+      "Прогноз продаж на основе истории",
+      "Умное управление запасами",
       "Мониторинг цен конкурентов",
     ],
+    screenshot: "/screenshots/operations.jpg",
   },
   {
     icon: FileText,
     title: "Обработка информации",
-    description: "Автоматизация документооборота",
+    description: "Никакой возни с документами вручную",
+    details: "AI читает, обрабатывает и структурирует документы. Вы получаете суть за секунды.",
     features: [
-      "Суммаризация почты",
-      "Парсинг данных",
-      "Анализ транскриптов встреч",
+      "Краткие выжимки из писем и отчётов",
+      "Извлечение данных из документов",
+      "Анализ записей встреч и звонков",
     ],
+    screenshot: "/screenshots/document-processing.jpg",
   },
 ]
 
@@ -103,7 +111,7 @@ export function ProductsSection() {
             const Icon = product.icon
             return (
                 <motion.div key={index} variants={itemVariants}>
-                  <Card className="group h-full border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 bg-white/90 backdrop-blur">
+                  <Card className="group h-full border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 bg-white/90 backdrop-blur overflow-hidden">
                   <CardHeader>
                     <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-300">
                       <Icon className="w-7 h-7 text-primary" />
@@ -111,12 +119,22 @@ export function ProductsSection() {
                     <CardTitle className="text-2xl font-bold group-hover:text-primary transition-colors">
                       {product.title}
                     </CardTitle>
-                    <CardDescription className="text-base">
+                    <CardDescription className="text-base font-medium">
                       {product.description}
                     </CardDescription>
                   </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2">
+                  <CardContent className="space-y-4">
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {product.details}
+                    </p>
+                    
+                    <div className="relative w-full h-48 rounded-lg overflow-hidden border border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
+                      <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/50">
+                        <Icon className="w-16 h-16" />
+                      </div>
+                    </div>
+
+                    <ul className="space-y-2 pt-2">
                       {product.features.map((feature, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
@@ -136,17 +154,26 @@ export function ProductsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.6 }}
-          className="mt-12 p-8 rounded-3xl bg-gradient-to-br from-primary/10 to-accent/10 border-2 border-primary/20"
+          className="mt-12 p-8 rounded-3xl bg-white/80 backdrop-blur border-2 border-primary/30"
         >
           <div className="flex items-start gap-4">
             <Shield className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
             <div>
-              <h3 className="text-xl font-bold mb-2">Примеры готовых кейсов</h3>
-              <ul className="space-y-2 text-muted-foreground">
-                <li>• Система авто-квалификации звонков и рекомендаций для агентов</li>
-                <li>• Автоматический парсер карточек товара и генератор описаний для маркетплейсов</li>
-                <li>• Локальная LLM для внутренней базы знаний и безопасной работы с персональными данными</li>
-              </ul>
+              <h3 className="text-xl font-bold mb-3">Реальные кейсы</h3>
+              <div className="space-y-3">
+                <div className="p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent border-l-2 border-primary">
+                  <p className="text-sm font-medium text-foreground">Квалификация звонков для колл-центра</p>
+                  <p className="text-sm text-muted-foreground mt-1">AI слушает звонок и сразу подсказывает агенту, как лучше ответить</p>
+                </div>
+                <div className="p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent border-l-2 border-primary">
+                  <p className="text-sm font-medium text-foreground">Описания товаров для маркетплейса</p>
+                  <p className="text-sm text-muted-foreground mt-1">Система читает карточки и сама пишет SEO-тексты за секунды</p>
+                </div>
+                <div className="p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent border-l-2 border-primary">
+                  <p className="text-sm font-medium text-foreground">Внутренняя база знаний</p>
+                  <p className="text-sm text-muted-foreground mt-1">Сотрудники задают вопросы AI вместо поиска в документах</p>
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>
