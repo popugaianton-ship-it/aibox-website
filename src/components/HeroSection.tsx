@@ -63,7 +63,7 @@ export function HeroSection() {
             transition={{ delay: 0.7, duration: 0.8 }}
             className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground"
           >
-            <span className="font-mono">ритейл</span>
+              <span className="font-mono">Ритейл</span>
             <span className="text-primary">·</span>
             <span className="font-mono">e-commerce</span>
             <span className="text-primary">·</span>
