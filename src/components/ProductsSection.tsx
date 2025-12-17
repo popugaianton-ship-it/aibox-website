@@ -151,34 +151,7 @@ export function ProductsSection() {
           })}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="mt-12 p-8 rounded-3xl bg-white/80 backdrop-blur border-2 border-primary/30"
-        >
-          <div className="flex items-start gap-4">
-            <Shield className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
-            <div>
-              <h3 className="text-xl font-bold mb-3">Реальные кейсы</h3>
-              <div className="space-y-3">
-                <div className="p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent border-l-2 border-primary">
-                  <p className="text-sm font-medium text-foreground">Квалификация звонков для колл-центра</p>
-                  <p className="text-sm text-muted-foreground mt-1">AI слушает звонок и сразу подсказывает агенту, как лучше ответить</p>
-                </div>
-                <div className="p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent border-l-2 border-primary">
-                  <p className="text-sm font-medium text-foreground">Описания товаров для маркетплейса</p>
-                  <p className="text-sm text-muted-foreground mt-1">Система читает карточки и сама пишет SEO-тексты за секунды</p>
-                </div>
-                <div className="p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent border-l-2 border-primary">
-                  <p className="text-sm font-medium text-foreground">Внутренняя база знаний</p>
-                  <p className="text-sm text-muted-foreground mt-1">Сотрудники задают вопросы AI вместо поиска в документах</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+
       </div>
     </section>
   )
