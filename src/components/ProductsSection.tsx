@@ -128,15 +128,7 @@ export function ProductsSection() {
                       {product.details}
                     </p>
                     
-                    <div className="relative w-full h-64 rounded-lg overflow-hidden border border-primary/20 bg-gradient-to-br from-slate-50 to-slate-100 shadow-inner">
-                      <img 
-                        src={product.screenshot} 
-                        alt={`Скриншот интерфейса ${product.title}`}
-                        className="w-full h-full object-contain p-4"
-                      />
-                    </div>
-
-                    <ul className="space-y-2 pt-2">
+                      <ul className="space-y-2">
                       {product.features.map((feature, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
