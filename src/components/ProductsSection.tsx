@@ -128,10 +128,12 @@ export function ProductsSection() {
                       {product.details}
                     </p>
                     
-                    <div className="relative w-full h-48 rounded-lg overflow-hidden border border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
-                      <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/50">
-                        <Icon className="w-16 h-16" />
-                      </div>
+                    <div className="relative w-full h-64 rounded-lg overflow-hidden border border-primary/20 bg-gradient-to-br from-slate-50 to-slate-100 shadow-inner">
+                      <img 
+                        src={product.screenshot} 
+                        alt={`Скриншот интерфейса ${product.title}`}
+                        className="w-full h-full object-contain p-4"
+                      />
                     </div>
 
                     <ul className="space-y-2 pt-2">
