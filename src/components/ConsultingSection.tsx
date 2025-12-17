@@ -29,7 +29,7 @@ const steps = [
 
 export function ConsultingSection() {
   return (
-    <section className="relative py-32 px-6 bg-gradient-to-b from-transparent via-secondary/5 to-transparent">
+    <section className="relative py-32 px-6 bg-gradient-to-b from-transparent via-primary/5 to-transparent">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -78,7 +78,7 @@ export function ConsultingSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.6 }}
-          className="p-8 rounded-3xl bg-gradient-to-br from-secondary/10 to-primary/5 border-2 border-primary/20"
+          className="p-8 rounded-3xl bg-gradient-to-br from-primary/10 to-primary/5 border-2 border-primary/20"
         >
           <h3 className="text-2xl font-bold mb-4">Заказная разработка и интеграция</h3>
           <ul className="space-y-3 text-muted-foreground">

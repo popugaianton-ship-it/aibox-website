@@ -3,24 +3,40 @@
 import { motion } from "framer-motion"
 import { useEffect, useState } from "react"
 
+type Particle = {
+  id: number
+  x: number
+  y: number
+  size: number
+  duration: number
+  driftX: number
+  driftY: number
+}
+
 export function AnimatedBackground() {
-  const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number; size: number; duration: number }>>([])
+  const [particles, setParticles] = useState<Particle[]>([])
 
   useEffect(() => {
-    const newParticles = Array.from({ length: 20 }, (_, i) => ({
+    const newParticles: Particle[] = Array.from({ length: 20 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
       size: Math.random() * 80 + 20,
       duration: Math.random() * 20 + 15,
+      driftX: Math.random() * 100 - 50,
+      driftY: Math.random() * 100 - 50,
     }))
+
     setParticles(newParticles)
   }, [])
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary/20" />
-      
+    <div
+      aria-hidden
+      className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/10" />
+
       {particles.map((particle) => (
         <motion.div
           key={particle.id}
@@ -30,13 +46,14 @@ export function AnimatedBackground() {
             top: `${particle.y}%`,
             width: particle.size,
             height: particle.size,
-            background: `radial-gradient(circle, oklch(0.85 0.2 95 / 0.3) 0%, transparent 70%)`,
+            background:
+              "radial-gradient(circle, oklch(0.85 0.2 95 / 0.28) 0%, transparent 70%)",
           }}
           animate={{
-            x: [0, Math.random() * 100 - 50, 0],
-            y: [0, Math.random() * 100 - 50, 0],
+            x: [0, particle.driftX, 0],
+            y: [0, particle.driftY, 0],
             scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3],
+            opacity: [0.25, 0.55, 0.25],
           }}
           transition={{
             duration: particle.duration,
@@ -46,7 +63,7 @@ export function AnimatedBackground() {
         />
       ))}
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,0,0,0.1),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,0,0,0.06),transparent_55%)]" />
     </div>
   )
 }

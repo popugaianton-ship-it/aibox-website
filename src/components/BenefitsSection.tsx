@@ -76,45 +76,7 @@ export function BenefitsSection() {
           })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          className="mb-20"
-        >
-          <div className="p-10 rounded-3xl bg-gradient-to-br from-primary/10 via-accent/5 to-primary/5 border-2 border-primary/30">
-            <h3 className="text-3xl font-black mb-6 text-center">
-              Шаблоны расчёта <span className="text-primary">эффекта</span>
-            </h3>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="p-6 rounded-2xl bg-background/50 border border-primary/20">
-                <h4 className="text-lg font-bold mb-3">Экономия человекочасов</h4>
-                <code className="text-xs font-mono text-muted-foreground block mb-3">
-                  Δч × N × ставка × рабочие_дни = годовая экономия
-                </code>
-                <div className="p-4 rounded-xl bg-primary/5 border border-primary/20">
-                  <p className="text-sm font-mono">
-                    <span className="text-primary font-bold">Пример:</span> 0.5 ч × 200 агентов × 300 ₽ × 250 ={" "}
-                    <span className="text-primary font-bold">7 500 000 ₽/год</span>
-                  </p>
-                </div>
-              </div>
-              <div className="p-6 rounded-2xl bg-background/50 border border-primary/20">
-                <h4 className="text-lg font-bold mb-3">Рост выручки через конверсию</h4>
-                <code className="text-xs font-mono text-muted-foreground block mb-3">
-                  GMV × Δconv × маржинальность = прибыль
-                </code>
-                <div className="p-4 rounded-xl bg-primary/5 border border-primary/20">
-                  <p className="text-sm font-mono">
-                    <span className="text-primary font-bold">Пример:</span> 100M × 1% × 20% ={" "}
-                    <span className="text-primary font-bold">2 000 000 ₽/год</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

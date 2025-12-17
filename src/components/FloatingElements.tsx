@@ -2,35 +2,75 @@
 
 import { motion } from "framer-motion"
 import { Brain, Zap, TrendingUp, Target, Database, BarChart3 } from "lucide-react"
+import { useEffect, useState } from "react"
 
 const icons = [Brain, Zap, TrendingUp, Target, Database, BarChart3]
 
+type FloatingIcon = {
+  id: number
+  iconIndex: number
+  left: number
+  top: number
+  size: number
+  driftX: number
+  driftY: number
+  rotate: number
+  duration: number
+  delay: number
+}
+
 export function FloatingElements() {
+  const [items, setItems] = useState<FloatingIcon[]>([])
+
+  useEffect(() => {
+    const nextItems: FloatingIcon[] = Array.from({ length: icons.length }, (_, i) => ({
+      id: i,
+      iconIndex: i,
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      size: Math.random() * 40 + 48,
+      driftX: Math.random() * 50 - 25,
+      driftY: Math.random() * 50 - 25,
+      rotate: Math.random() * 24 - 12,
+      duration: Math.random() * 15 + 12,
+      delay: Math.random() * 3,
+    }))
+
+    setItems(nextItems)
+  }, [])
+
   return (
-    <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
-      {icons.map((Icon, i) => (
-        <motion.div
-          key={i}
-          className="absolute text-primary/10"
-          style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-          }}
-          animate={{
-            x: [0, Math.random() * 40 - 20, 0],
-            y: [0, Math.random() * 40 - 20, 0],
-            rotate: [0, Math.random() * 20 - 10, 0],
-          }}
-          transition={{
-            duration: Math.random() * 15 + 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: Math.random() * 5,
-          }}
-        >
-          <Icon size={Math.random() * 60 + 40} strokeWidth={0.5} />
-        </motion.div>
-      ))}
+    <div
+      aria-hidden
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+    >
+      {items.map((item) => {
+        const Icon = icons[item.iconIndex]!
+
+        return (
+          <motion.div
+            key={item.id}
+            className="absolute text-secondary/10"
+            style={{
+              left: `${item.left}%`,
+              top: `${item.top}%`,
+            }}
+            animate={{
+              x: [0, item.driftX, 0],
+              y: [0, item.driftY, 0],
+              rotate: [0, item.rotate, 0],
+            }}
+            transition={{
+              duration: item.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: item.delay,
+            }}
+          >
+            <Icon size={item.size} strokeWidth={0.5} />
+          </motion.div>
+        )
+      })}
     </div>
   )
 }

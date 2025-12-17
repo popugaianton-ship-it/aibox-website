@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <AnimatedBackground />
       <FloatingElements />
-      <div className="relative min-h-screen">
+      <div className="relative z-10 min-h-screen">
         <HeroSection />
         <ProductsSection />
         <ConsultingSection />
