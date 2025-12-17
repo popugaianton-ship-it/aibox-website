@@ -22,44 +22,47 @@ type FloatingIcon = {
 export function FloatingElements() {
   const [items, setItems] = useState<FloatingIcon[]>([])
 
-  useEffect(() => {
-    const nextItems: FloatingIcon[] = Array.from({ length: icons.length }, (_, i) => ({
-      id: i,
-      iconIndex: i,
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      size: Math.random() * 40 + 48,
-      driftX: Math.random() * 50 - 25,
-      driftY: Math.random() * 50 - 25,
-      rotate: Math.random() * 24 - 12,
-      duration: Math.random() * 15 + 12,
-      delay: Math.random() * 3,
-    }))
+    useEffect(() => {
+      const isMobile = window.innerWidth < 768
+      const count = isMobile ? 3 : icons.length
+      const nextItems: FloatingIcon[] = Array.from({ length: count }, (_, i) => ({
+        id: i,
+        iconIndex: i % icons.length,
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        size: isMobile ? Math.random() * 20 + 32 : Math.random() * 40 + 48,
+        driftX: Math.random() * 50 - 25,
+        driftY: Math.random() * 50 - 25,
+        rotate: Math.random() * 24 - 12,
+        duration: Math.random() * 15 + 12,
+        delay: Math.random() * 3,
+      }))
 
-    setItems(nextItems)
-  }, [])
+      setItems(nextItems)
+    }, [])
 
-  return (
-    <div
-      aria-hidden
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
-    >
-      {items.map((item) => {
-        const Icon = icons[item.iconIndex]!
+    return (
+      <div
+        aria-hidden
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+      >
+        {items.map((item) => {
+          const Icon = icons[item.iconIndex]!
 
-        return (
-          <motion.div
-            key={item.id}
-            className="absolute text-secondary/10"
-            style={{
-              left: `${item.left}%`,
-              top: `${item.top}%`,
-            }}
-            animate={{
-              x: [0, item.driftX, 0],
-              y: [0, item.driftY, 0],
-              rotate: [0, item.rotate, 0],
-            }}
+          return (
+            <motion.div
+              key={item.id}
+              className="absolute text-secondary/10"
+              style={{
+                left: `${item.left}%`,
+                top: `${item.top}%`,
+                willChange: "transform, rotate",
+              }}
+              animate={{
+                x: [0, item.driftX, 0],
+                y: [0, item.driftY, 0],
+                rotate: [0, item.rotate, 0],
+              }}
             transition={{
               duration: item.duration,
               repeat: Infinity,

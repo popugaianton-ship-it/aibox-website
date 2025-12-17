@@ -29,19 +29,19 @@ const steps = [
 
 export function ConsultingSection() {
   return (
-    <section className="relative py-32 px-6 bg-gradient-to-b from-transparent via-primary/5 to-transparent">
+    <section className="relative py-20 md:py-32 px-6 bg-gradient-to-b from-transparent via-primary/5 to-transparent">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-black mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-4">
             Консалтинг и <span className="text-primary">стратегия</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
             Чёткий план с реальными сроками и бюджетом — вы сразу понимаете экономику проекта
           </p>
         </motion.div>

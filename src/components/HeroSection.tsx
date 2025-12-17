@@ -37,12 +37,12 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter"
+            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter"
           >
             <span className="bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-transparent">
               Не эксперименты,
             </span>
-            <br />
+            <br className="sm:block hidden" />
             <span className="text-primary animate-text-shimmer bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-transparent">
               а деньги
             </span>
@@ -52,7 +52,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
+            className="text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
           >
             Оптимизируем процессы, сокращаем издержки и увеличиваем выручку с измеримым ROI
           </motion.p>

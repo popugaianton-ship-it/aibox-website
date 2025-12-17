@@ -16,39 +16,42 @@ type Particle = {
 export function AnimatedBackground() {
   const [particles, setParticles] = useState<Particle[]>([])
 
-  useEffect(() => {
-    const newParticles: Particle[] = Array.from({ length: 20 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 80 + 20,
-      duration: Math.random() * 20 + 15,
-      driftX: Math.random() * 100 - 50,
-      driftY: Math.random() * 100 - 50,
-    }))
+    useEffect(() => {
+      const isMobile = window.innerWidth < 768
+      const count = isMobile ? 10 : 20
+      const newParticles: Particle[] = Array.from({ length: count }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        size: Math.random() * 80 + 20,
+        duration: Math.random() * 20 + 15,
+        driftX: Math.random() * 100 - 50,
+        driftY: Math.random() * 100 - 50,
+      }))
 
-    setParticles(newParticles)
-  }, [])
+      setParticles(newParticles)
+    }, [])
 
-  return (
-    <div
-      aria-hidden
-      className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
-    >
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/10" />
+    return (
+      <div
+        aria-hidden
+        className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
+      >
+        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/10" />
 
-      {particles.map((particle) => (
-        <motion.div
-          key={particle.id}
-          className="absolute rounded-full blur-3xl"
-          style={{
-            left: `${particle.x}%`,
-            top: `${particle.y}%`,
-            width: particle.size,
-            height: particle.size,
+        {particles.map((particle) => (
+          <motion.div
+            key={particle.id}
+            className="absolute rounded-full blur-3xl"
+            style={{
+              left: `${particle.x}%`,
+              top: `${particle.y}%`,
+              width: particle.size,
+              height: particle.size,
               background:
                 "radial-gradient(circle, oklch(0.78 0.15 85 / 0.22) 0%, transparent 70%)",
-          }}
+              willChange: "transform, opacity",
+            }}
           animate={{
             x: [0, particle.driftX, 0],
             y: [0, particle.driftY, 0],

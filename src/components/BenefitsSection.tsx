@@ -37,24 +37,24 @@ const niches = [
 
 export function BenefitsSection() {
   return (
-    <section className="relative py-32 px-6">
+    <section className="relative py-20 md:py-32 px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-black mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-4">
             Почему это <span className="text-primary">работает</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
             На уровне бизнеса — измеримые результаты
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {benefits.map((benefit, index) => {
             const Icon = benefit.icon
             return (

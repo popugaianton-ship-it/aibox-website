@@ -14,7 +14,7 @@ export function ROICalculatorSection() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
   return (
-    <section className="relative py-32 px-6 bg-gradient-to-b from-transparent via-primary/5 to-transparent">
+    <section className="relative py-20 md:py-32 px-6 bg-gradient-to-b from-transparent via-primary/5 to-transparent">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -27,10 +27,10 @@ export function ROICalculatorSection() {
             <Calculator className="w-4 h-4 text-primary" />
             <span className="text-sm font-medium">Начните прямо сейчас</span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-black mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6">
             Готовы <span className="text-primary">увидеть цифры?</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
             Пришлите 2–3 ключевых KPI и мы подготовим расчёт ROI под ваш кейс
           </p>
 

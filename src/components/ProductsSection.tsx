@@ -79,23 +79,23 @@ const itemVariants = {
 
 export function ProductsSection() {
   return (
-    <section className="relative py-32 px-6">
+    <section className="relative py-20 md:py-32 px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
           <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">
             <Brain className="w-3 h-3 mr-1" />
             Готовые решения
           </Badge>
-          <h2 className="text-4xl md:text-6xl font-black mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-4">
             Наши <span className="text-primary">продукты</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
             Конкретные решения для вашего бизнеса — не концепты, а рабочие инструменты
           </p>
         </motion.div>
@@ -105,7 +105,7 @@ export function ProductsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-6"
+          className="grid sm:grid-cols-2 gap-6"
         >
           {products.map((product, index) => {
             const Icon = product.icon
