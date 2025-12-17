@@ -102,8 +102,8 @@ export function ProductsSection() {
           {products.map((product, index) => {
             const Icon = product.icon
             return (
-              <motion.div key={index} variants={itemVariants}>
-                <Card className="group h-full border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 bg-card/50 backdrop-blur">
+                <motion.div key={index} variants={itemVariants}>
+                  <Card className="group h-full border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 bg-white/90 backdrop-blur">
                   <CardHeader>
                     <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-300">
                       <Icon className="w-7 h-7 text-primary" />
