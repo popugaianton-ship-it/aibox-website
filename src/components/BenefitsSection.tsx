@@ -28,7 +28,7 @@ const benefits = [
 ]
 
 const niches = [
-  { icon: Phone, text: "Массовые колл-центры и отделы продаж" },
+  { icon: Phone, text: "Колл-центры и отделы продаж" },
   { icon: Warehouse, text: "Склады и логистика" },
   { icon: Store, text: "Продавцы на маркетплейсах" },
   { icon: GraduationCap, text: "EdTech" },
