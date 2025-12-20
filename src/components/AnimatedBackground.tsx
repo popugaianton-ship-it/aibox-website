@@ -48,8 +48,8 @@ export function AnimatedBackground() {
               top: `${particle.y}%`,
               width: particle.size,
               height: particle.size,
-              background:
-                "radial-gradient(circle, oklch(0.78 0.15 85 / 0.22) 0%, transparent 70%)",
+                background:
+                  "radial-gradient(circle, var(--primary) / 0.22 0%, transparent 70%)",
               willChange: "transform, opacity",
             }}
           animate={{
