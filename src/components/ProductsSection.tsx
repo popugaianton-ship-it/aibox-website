@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import { Database, MessageSquare, TrendingUp, FileText, Brain, Shield } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import Image from "next/image"
 
 const products = [
   {
@@ -16,19 +17,7 @@ const products = [
       "Безопасное хранение внутри компании",
       "Чистка и подготовка данных",
     ],
-    screenshot: "/screenshots/data-analytics.jpg",
-  },
-  {
-    icon: MessageSquare,
-    title: "Клиентский сервис и продажи",
-    description: "Помогаем клиентам быстрее и качественнее закрывать сделки",
-    details: "AI-помощник берёт на себя рутину: отвечает на вопросы, находит лучшие решения, подсказывает менеджерам.",
-    features: [
-      "Автоматические ответы клиентам 24/7",
-      "Сортировка и приоритизация обращений",
-      "Подсказки для менеджеров в реальном времени",
-    ],
-    screenshot: "/screenshots/customer-service.jpg",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-2-1766243998824.jpg?width=1200&height=1200&resize=contain",
   },
   {
     icon: TrendingUp,
@@ -40,31 +29,41 @@ const products = [
       "Умное управление запасами",
       "Мониторинг цен конкурентов",
     ],
-    screenshot: "/screenshots/operations.jpg",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-3-1766243998825.jpg?width=1200&height=1200&resize=contain",
   },
-    {
-      icon: FileText,
-      title: "Эффективность в рабочих процессах",
-      description: "AI анализирует, структурирует и автоматизирует информацию",
-      details: "Освобождаем сотрудников от рутины. AI берёт на себя мониторинг коммуникаций и фиксацию договорённостей.",
+  {
+    icon: MessageSquare,
+    title: "Клиентский сервис и продажи",
+    description: "Помогаем клиентам быстрее и качественнее закрывать сделки",
+    details: "AI-помощник берёт на себя рутину: отвечает на вопросы, находит лучшие решения, подсказывает менеджерам.",
+    features: [
+      "Автоматические ответы клиентам 24/7",
+      "Сортировка и приоритизация обращений",
+      "Подсказки для менеджеров в реальном времени",
+    ],
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-1766243998905.jpg?width=1200&height=1200&resize=contain",
+  },
+  {
+    icon: FileText,
+    title: "Эффективность в рабочих процессах",
+    description: "AI анализирует, структурирует и автоматизирует информацию",
+    details: "Освобождаем сотрудников от рутины. AI берёт на себя мониторинг коммуникаций и фиксацию договорённостей.",
     features: [
       "Анализ почты, алёрты по ключевым словам",
       "Запись, анализ и саммари встреч",
       "Автоматизация постановки задач по итогам созвонов",
     ],
-    screenshot: "/screenshots/document-processing.jpg",
   },
   {
     icon: Shield,
-    title: "Автоматизация отдела контроля качества (для продаж)",
-    description: "АИ анализирует звонки и строит дашборды с отчётностью по работе отдела продаж",
+    title: "Отдел контроля качества",
+    description: "АИ анализирует звонки и строит дашборды",
     details: "Помогает полностью или практически полностью автоматизировать работу отдела контроля качества. Транскрибация + чек-листы + оценка менеджера + отчётность.",
     features: [
-      "Транскрибация + чек-листы + оценка менеджера + отчётность",
-      "Инфографика",
-      "Отчёт болей пользователей + Сегментация",
+      "Транскрибация + чек-листы",
+      "Автоматическая оценка менеджеров",
+      "Отчёт болей пользователей",
     ],
-    screenshot: "/screenshots/quality-control.jpg",
   },
 ]
 
@@ -73,32 +72,33 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.2,
     },
   },
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 }
 
 export function ProductsSection() {
   return (
-    <section className="relative py-10 md:py-16 px-6">
+    <section className="relative py-20 px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-16"
+          className="text-center mb-20"
         >
           <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">
             <Brain className="w-3 h-3 mr-1" />
@@ -117,45 +117,67 @@ export function ProductsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 gap-8 max-w-4xl mx-auto"
+          className="space-y-32"
         >
           {products.map((product, index) => {
             const Icon = product.icon
+            const isEven = index % 2 === 0
+            
             return (
-                <motion.div key={index} variants={itemVariants}>
-                  <Card className="group h-full border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 bg-white/90 backdrop-blur overflow-hidden">
-                  <CardHeader>
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-300">
-                      <Icon className="w-7 h-7 text-primary" />
+              <motion.div 
+                key={index} 
+                variants={itemVariants}
+                className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
+              >
+                <div className="flex-1 space-y-6">
+                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
+                    <Icon className="w-8 h-8 text-primary" />
+                  </div>
+                  <h3 className="text-3xl font-black tracking-tight">{product.title}</h3>
+                  <p className="text-xl text-foreground font-medium leading-snug">
+                    {product.description}
+                  </p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {product.details}
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {product.features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 flex-shrink-0">
+                          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        </div>
+                        <span className="text-sm text-muted-foreground font-medium">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {product.image && (
+                  <div className="flex-1 w-full">
+                    <div className="relative group">
+                      <div className="absolute -inset-4 bg-primary/20 rounded-[2.5rem] blur-2xl group-hover:bg-primary/30 transition-colors duration-500" />
+                      <div className="relative rounded-[2rem] overflow-hidden border-2 border-primary/20 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
+                        <Image 
+                          src={product.image}
+                          alt={product.title}
+                          width={800}
+                          height={600}
+                          className="w-full h-auto"
+                        />
+                      </div>
                     </div>
-                    <CardTitle className="text-2xl font-bold group-hover:text-primary transition-colors">
-                      {product.title}
-                    </CardTitle>
-                    <CardDescription className="text-base font-medium">
-                      {product.description}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {product.details}
-                    </p>
-                    
-                      <ul className="space-y-2">
-                      {product.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
-                          <span className="text-sm text-muted-foreground">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
+                  </div>
+                )}
+                
+                {!product.image && (
+                  <div className="flex-1 w-full bg-muted/30 rounded-[2rem] border-2 border-dashed border-primary/20 flex items-center justify-center min-h-[300px]">
+                    <Icon className="w-20 h-20 text-primary/20" />
+                  </div>
+                )}
               </motion.div>
             )
           })}
         </motion.div>
-
-
       </div>
     </section>
   )

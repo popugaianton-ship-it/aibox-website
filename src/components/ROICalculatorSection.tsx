@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Calculator, Shield, DollarSign } from "lucide-react"
+import { Calculator, Shield, DollarSign, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useState } from "react"
@@ -9,91 +9,118 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import Image from "next/image"
 
 export function ROICalculatorSection() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
   return (
-    <section className="relative py-10 md:py-16 px-6 bg-gradient-to-b from-transparent via-primary/5 to-transparent">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-            <Calculator className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium">Начните прямо сейчас</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6">
-            Готовы <span className="text-primary">увидеть цифры?</span>
-          </h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+    <section className="relative py-24 px-6 bg-gradient-to-b from-transparent via-primary/5 to-transparent overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="space-y-8"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
+              <Calculator className="w-4 h-4 text-primary" />
+              <span className="text-sm font-medium">Начните прямо сейчас</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight">
+              Готовы <span className="text-primary">увидеть цифры?</span>
+            </h2>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
               Запишитесь на консультацию, по итогам мы опишем свои предложения по внедрению ИИ и автоматизации c понятными расчётами по окупаемости
             </p>
 
-          <Button
-            size="lg"
-            className="group text-lg px-10 py-7 bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-full shadow-2xl shadow-primary/50 hover:shadow-primary/70 transition-all duration-300"
-            onClick={() => setIsDialogOpen(true)}
-          >
-            <Calculator className="mr-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
-            Получить расчёт
-          </Button>
-        </motion.div>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button
+                size="lg"
+                className="group text-lg px-10 py-7 bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-full shadow-2xl shadow-primary/50 hover:shadow-primary/70 transition-all duration-300"
+                onClick={() => setIsDialogOpen(true)}
+              >
+                Получить расчёт
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          className="mt-20"
-        >
-          <Card className="border-2 border-primary/30 bg-gradient-to-br from-card to-card/50 backdrop-blur">
-            <CardContent className="p-8">
-              <h3 className="text-2xl font-black mb-6 text-center">
-                Доверие и <span className="text-primary">прозрачность</span>
-              </h3>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <DollarSign className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold mb-1">Прозрачная экономика</h4>
-                    <p className="text-sm text-muted-foreground">
-                      До старта считаем стоимость токенов, хостинга и поддержки
-                    </p>
-                  </div>
+            <div className="grid sm:grid-cols-2 gap-6 pt-8 border-t border-primary/10">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <DollarSign className="w-5 h-5 text-primary" />
                 </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold mb-1">Безопасность</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Поддерживаем on-prem и гибридные развертывания без передачи данных третьим лицам
-                    </p>
-                  </div>
+                <div>
+                  <h4 className="font-bold mb-1">Прозрачная экономика</h4>
+                  <p className="text-sm text-muted-foreground">
+                    До старта считаем стоимость токенов, хостинга и поддержки
+                  </p>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </motion.div>
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <Shield className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <h4 className="font-bold mb-1">Безопасность</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Данные остаются внутри вашего периметра
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1 }}
+            className="relative"
+          >
+            <div className="absolute -inset-10 bg-primary/20 rounded-full blur-[100px] animate-pulse" />
+            <div className="relative rounded-[2.5rem] overflow-hidden border-2 border-primary/20 shadow-2xl">
+              <Image 
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-1766243998905.jpg?width=1200&height=1200&resize=contain"
+                alt="AI Financial Analytics"
+                width={1000}
+                height={1000}
+                className="w-full h-auto"
+              />
+            </div>
+            
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 3, repeat: Infinity }}
+              className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-white/90 backdrop-blur border-2 border-primary/20 shadow-xl max-w-[200px]"
+            >
+              <div className="text-xs text-muted-foreground mb-1">Окупаемость</div>
+              <div className="text-2xl font-black text-primary">3-6 мес.</div>
+              <div className="mt-2 h-1 w-full bg-primary/10 rounded-full overflow-hidden">
+                <motion.div 
+                  initial={{ width: 0 }}
+                  whileInView={{ width: "100%" }}
+                  transition={{ duration: 1.5, delay: 0.5 }}
+                  className="h-full bg-primary"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-16 text-center text-sm text-muted-foreground"
+          className="mt-24 text-center text-sm text-muted-foreground"
         >
-          <p className="font-mono">© 2024 AI для бизнеса. Измеримый ROI.</p>
+          <p className="font-mono">© 2024 Orchids AI. Измеримый результат для бизнеса.</p>
         </motion.div>
       </div>
+
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="sm:max-w-md">
