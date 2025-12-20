@@ -13,7 +13,7 @@ export function HeroSection() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6 py-20 overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center px-6 py-10 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
 
       <div className="relative max-w-7xl mx-auto w-full">
