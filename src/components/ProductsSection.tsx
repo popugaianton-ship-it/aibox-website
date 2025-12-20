@@ -47,13 +47,25 @@ const products = [
       title: "Эффективность в рабочих процессах",
       description: "AI анализирует, структурирует и автоматизирует информацию",
       details: "Освобождаем сотрудников от рутины. AI берёт на себя мониторинг коммуникаций и фиксацию договорённостей.",
-      features: [
-        "Анализ почты, алёрты по ключевым словам",
-        "Запись, анализ и саммари встреч",
-        "Автоматизация постановки задач по итогам созвонов",
-      ],
-      screenshot: "/screenshots/document-processing.jpg",
-    },
+    features: [
+      "Анализ почты, алёрты по ключевым словам",
+      "Запись, анализ и саммари встреч",
+      "Автоматизация постановки задач по итогам созвонов",
+    ],
+    screenshot: "/screenshots/document-processing.jpg",
+  },
+  {
+    icon: Shield,
+    title: "Автоматизация отдела контроля качества (для продаж)",
+    description: "АИ анализирует звонки и строит дашборды с отчётностью по работе отдела продаж",
+    details: "Помогает полностью или практически полностью автоматизировать работу отдела контроля качества. Транскрибация + чек-листы + оценка менеджера + отчётность.",
+    features: [
+      "Транскрибация + чек-листы + оценка менеджера + отчётность",
+      "Инфографика",
+      "Отчёт болей пользователей + Сегментация",
+    ],
+    screenshot: "/screenshots/quality-control.jpg",
+  },
 ]
 
 const containerVariants = {
@@ -105,7 +117,7 @@ export function ProductsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid sm:grid-cols-2 gap-6"
+          className="grid grid-cols-1 gap-8 max-w-4xl mx-auto"
         >
           {products.map((product, index) => {
             const Icon = product.icon
