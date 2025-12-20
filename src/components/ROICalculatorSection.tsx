@@ -30,9 +30,9 @@ export function ROICalculatorSection() {
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6">
             Готовы <span className="text-primary">увидеть цифры?</span>
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            Пришлите 2–3 ключевых KPI и мы подготовим расчёт ROI под ваш кейс
-          </p>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+              Запишитесь на консультацию, по итогам мы опишем свои предложения по внедрению ИИ и автоматизации c понятными расчётами по окупаемости
+            </p>
 
           <Button
             size="lg"
