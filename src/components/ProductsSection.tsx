@@ -53,6 +53,7 @@ const products = [
       "Запись, анализ и саммари встреч",
       "Автоматизация постановки задач по итогам созвонов",
     ],
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/Gemini_Generated_Image_iv0rtyiv0rtyiv0r-1766328372392.png?width=8000&height=8000&resize=contain",
   },
   {
     icon: Shield,
