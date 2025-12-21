@@ -84,7 +84,7 @@ const niches = [
 ]
 
 export function BenefitsSection() {
-  const [selectedNiche, setSelectedNiche] = useState<typeof niches[0] | null>(null)
+  const [selectedNiche, setSelectedNiche] = useState<typeof niches[0] | null>(niches[0])
 
   return (
     <section className="relative py-10 md:py-16 px-6">
