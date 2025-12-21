@@ -31,18 +31,18 @@ const products = [
     ],
     image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-3-1766243998825.jpg?width=1200&height=1200&resize=contain",
   },
-  {
-    icon: MessageSquare,
-    title: "Клиентский сервис и продажи",
-    description: "Помогаем клиентам быстрее и качественнее закрывать сделки",
-    details: "AI-помощник берёт на себя рутину: отвечает на вопросы, находит лучшие решения, подсказывает менеджерам.",
-    features: [
-      "Автоматические ответы клиентам 24/7",
-      "Сортировка и приоритизация обращений",
-      "Подсказки для менеджеров в реальном времени",
-    ],
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-1766243998905.jpg?width=1200&height=1200&resize=contain",
-  },
+    {
+      icon: MessageSquare,
+      title: "Клиентский сервис и продажи",
+      description: "Помогаем клиентам быстрее и качественнее закрывать сделки",
+      details: "AI-помощник берёт на себя рутину: отвечает на вопросы, находит лучшие решения, подсказывает менеджерам.",
+      features: [
+        "Автоматические ответы клиентам 24/7",
+        "Сортировка и приоритизация обращений",
+        "Подсказки для менеджеров в реальном времени",
+      ],
+      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-21-.-2025-.-17_18_44-1766350492066.png?width=8000&height=8000&resize=contain",
+    },
   {
     icon: FileText,
     title: "Эффективность в рабочих процессах",
