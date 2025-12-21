@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, AnimatePresence } from "framer-motion"
-import { Clock, TrendingUp, Users, Lock, Store, Phone, Warehouse, GraduationCap, Briefcase, ChevronRight, X } from "lucide-react"
+import { Clock, TrendingUp, Users, Lock, Store, Phone, GraduationCap, Briefcase, ChevronRight, X } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { useState } from "react"
 
@@ -41,10 +41,9 @@ const niches = [
       payback: "Точное количественное измерение экономии затруднено; по экспертной оценке эффект заметен сразу после релиза.",
       result: "По экспертной оценке экономия составляет несколько десятков часов труда высококвалифицированных сотрудников в месяц; качество трекинга задач и скорость реакции улучшились. Благодарим за технически аккуратную интеграцию и практическую выгоду — решение быстро вошло в рабочие процессы без перегрузки команды."
     }
-  },
-  { id: "logistics", icon: Warehouse, text: "Склады и логистика" },
-  { 
-    id: "marketplaces",
+    },
+    { 
+      id: "marketplaces",
     icon: Store, 
     text: "Продавцы на маркетплейсах",
     case: {
@@ -134,7 +133,7 @@ export function BenefitsSection() {
           transition={{ delay: 0.5, duration: 0.6 }}
         >
           <h3 className="text-3xl font-black mb-8 text-center">
-            Ниши, где <span className="text-primary">быстро виден эффект</span>
+            Последние кейсы в <span className="text-primary">разных нишах</span>
           </h3>
           <div className="flex flex-wrap gap-4 justify-center mb-12">
             {niches.map((niche, index) => {
