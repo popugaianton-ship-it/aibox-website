@@ -73,33 +73,6 @@ export function ConsultingSection() {
           })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="p-8 rounded-3xl bg-gradient-to-br from-primary/10 to-primary/5 border-2 border-primary/20"
-        >
-          <h3 className="text-2xl font-bold mb-4">Заказная разработка и интеграция</h3>
-          <ul className="space-y-3 text-muted-foreground">
-            <li className="flex items-start gap-3">
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Разработка LLM/ML-решений под ваши задачи</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Интеграция через N8n/workflow-оркестрацию, API и корпоративные шины данных</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Настройка безопасного доступа (on-prem, VPC, гибридные решения)</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Передача знаний и обучение команды</span>
-            </li>
-          </ul>
-        </motion.div>
       </div>
     </section>
   )
