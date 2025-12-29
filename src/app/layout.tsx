@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ИИ для реального бизнеса — измеримый ROI",
+  title: "AiBox — ИИ для реального бизнеса",
   description: "Оптимизируем процессы, сокращаем издержки и увеличиваем выручку с измеримым ROI. Фокус: ритейл, e-commerce, FMCG, финтех, маркетплейсы",
 };
 

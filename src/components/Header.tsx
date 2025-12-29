@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X, ArrowRight, Brain } from "lucide-react"
+import { Menu, X, ArrowRight, Square } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
@@ -62,42 +62,42 @@ export function Header() {
             window.scrollTo({ top: 0, behavior: "smooth" })
           }}
         >
-          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center group-hover:rotate-12 transition-transform">
-            <Brain className="w-6 h-6 text-primary-foreground" />
-          </div>
-          <span className="text-xl font-black tracking-tighter">
-            ORCHIDS <span className="text-primary">AI</span>
-          </span>
-        </Link>
+            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center group-hover:rotate-12 transition-transform">
+              <Square className="w-6 h-6 text-primary-foreground fill-primary-foreground/20" />
+            </div>
+            <span className="text-xl font-black tracking-tighter">
+              Ai<span className="text-primary">Box</span>
+            </span>
+          </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => scrollToSection(e, link.href)}
-              className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors"
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => scrollToSection(e, link.href)}
+                className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden md:flex items-center gap-4">
+            <Button 
+              variant="default" 
+              size="sm" 
+              className="rounded-full font-bold px-6"
+              onClick={() => {
+                const element = document.querySelector("#roi-calculator")
+                if (element) element.scrollIntoView({ behavior: "smooth" })
+              }}
             >
-              {link.name}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden md:flex items-center gap-4">
-          <Button 
-            variant="default" 
-            size="sm" 
-            className="rounded-full font-bold px-6"
-            onClick={() => {
-              const element = document.querySelector("#roi-calculator")
-              if (element) element.scrollIntoView({ behavior: "smooth" })
-            }}
-          >
-            Рассчитать ROI
-            <ArrowRight className="ml-2 w-4 h-4" />
-          </Button>
-        </div>
+              Получить расчёт
+              <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </div>
 
         {/* Mobile Toggle */}
         <button
@@ -128,18 +128,18 @@ export function Header() {
                   {link.name}
                 </a>
               ))}
-              <Button 
-                variant="default" 
-                className="w-full rounded-xl font-bold py-6 mt-4"
-                onClick={() => {
-                  setIsMobileMenuOpen(false)
-                  const element = document.querySelector("#roi-calculator")
-                  if (element) element.scrollIntoView({ behavior: "smooth" })
-                }}
-              >
-                Рассчитать ROI
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
+                <Button 
+                  variant="default" 
+                  className="w-full rounded-xl font-bold py-6 mt-4"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false)
+                    const element = document.querySelector("#roi-calculator")
+                    if (element) element.scrollIntoView({ behavior: "smooth" })
+                  }}
+                >
+                  Получить расчёт
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
             </div>
           </motion.div>
         )}
