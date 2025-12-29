@@ -73,41 +73,49 @@ export function ROICalculatorSection() {
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="relative"
-          >
-            <div className="absolute -inset-10 bg-primary/20 rounded-full blur-[100px] animate-pulse" />
-            <div className="relative rounded-[2.5rem] overflow-hidden border-2 border-primary/20 shadow-2xl">
-              <Image 
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-1766243998905.jpg?width=1200&height=1200&resize=contain"
-                alt="AI Financial Analytics"
-                width={1000}
-                height={1000}
-                className="w-full h-auto"
-              />
-            </div>
-            
             <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 3, repeat: Infinity }}
-              className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-white/90 backdrop-blur border-2 border-primary/20 shadow-xl max-w-[200px]"
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1 }}
+              className="relative group"
             >
-              <div className="text-xs text-muted-foreground mb-1">Окупаемость</div>
-              <div className="text-2xl font-black text-primary">3-6 мес.</div>
-              <div className="mt-2 h-1 w-full bg-primary/10 rounded-full overflow-hidden">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  whileInView={{ width: "100%" }}
-                  transition={{ duration: 1.5, delay: 0.5 }}
-                  className="h-full bg-primary"
+              <div className="absolute -inset-10 bg-primary/20 rounded-full blur-[100px] animate-pulse group-hover:bg-primary/30 transition-colors duration-500" />
+              <div className="relative rounded-[2.5rem] overflow-hidden border-2 border-primary/20 shadow-2xl group-hover:border-primary/40 transition-colors duration-500">
+                <Image 
+                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-1766243998905.jpg?width=1200&height=1200&resize=contain"
+                  alt="AI Financial Analytics"
+                  width={1000}
+                  height={1000}
+                  className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
+              
+              <motion.div
+                animate={{ 
+                  y: [0, -10, 0],
+                  scale: [1, 1.02, 1]
+                }}
+                transition={{ duration: 3, repeat: Infinity }}
+                whileHover={{ scale: 1.1, rotate: -2 }}
+                className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-white/95 backdrop-blur-md border-2 border-primary/20 shadow-2xl max-w-[200px] cursor-default z-20"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-2 h-2 rounded-full bg-primary animate-ping" />
+                  <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Окупаемость</div>
+                </div>
+                <div className="text-3xl font-black text-primary drop-shadow-sm">3-6 мес.</div>
+                <div className="mt-3 h-2 w-full bg-primary/10 rounded-full overflow-hidden">
+                  <motion.div 
+                    initial={{ width: 0 }}
+                    whileInView={{ width: "100%" }}
+                    transition={{ duration: 2, delay: 0.8, ease: "easeOut" }}
+                    className="h-full bg-gradient-to-r from-primary to-accent"
+                  />
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
+
         </div>
 
 
