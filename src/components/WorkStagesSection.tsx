@@ -60,8 +60,44 @@ export function WorkStagesSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 relative">
-          {/* Desktop Timeline Line */}
-          <div className="hidden md:block absolute top-8 left-0 w-full h-0.5 bg-primary/10 -z-0" />
+          {/* Desktop Serpentine Path with Arrows */}
+          <div className="hidden md:block absolute top-8 left-0 w-full h-16 -z-0 pointer-events-none">
+            <svg width="100%" height="100%" viewBox="0 0 1000 100" preserveAspectRatio="none" className="overflow-visible">
+              <motion.path
+                d="M 100 50 C 150 -20, 250 120, 300 50 C 350 -20, 450 120, 500 50 C 550 -20, 650 120, 700 50 C 750 -20, 850 120, 900 50"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeDasharray="10 10"
+                className="text-primary/20"
+                initial={{ pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 2, ease: "easeInOut" }}
+              />
+              {/* Arrow heads at connection points */}
+              {[200, 400, 600, 800].map((x, i) => (
+                <motion.g 
+                  key={i} 
+                  initial={{ opacity: 0, scale: 0 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.5 + i * 0.3, duration: 0.5 }}
+                  transform={`translate(${x}, 50) rotate(${i % 2 === 0 ? 45 : -45})`}
+                >
+                  <path 
+                    d="M -10 -10 L 0 0 L -10 10" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth="3" 
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-primary/40" 
+                  />
+                </motion.g>
+              ))}
+            </svg>
+          </div>
           
           {stages.map((stage, index) => {
             const Icon = stage.icon
