@@ -6,10 +6,12 @@ import { WorkStagesSection } from "@/components/WorkStagesSection"
 import { ROICalculatorSection } from "@/components/ROICalculatorSection"
 import { AnimatedBackground } from "@/components/AnimatedBackground"
 import { FloatingElements } from "@/components/FloatingElements"
+import { Header } from "@/components/Header"
 
 export default function Home() {
   return (
     <>
+      <Header />
       <AnimatedBackground />
       <FloatingElements />
       <div className="relative z-10 min-h-screen">

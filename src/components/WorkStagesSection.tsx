@@ -37,7 +37,7 @@ export function WorkStagesSection() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
 
   return (
-    <section className="relative py-10 md:py-24 px-6 overflow-hidden">
+    <section id="how-it-works" className="relative py-10 md:py-24 px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

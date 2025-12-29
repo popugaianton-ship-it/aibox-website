@@ -87,7 +87,7 @@ export function BenefitsSection() {
   const [selectedNiche, setSelectedNiche] = useState<typeof niches[0] | null>(niches[0])
 
   return (
-    <section className="relative py-10 md:py-16 px-6">
+    <section id="why-it-works" className="relative py-10 md:py-16 px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

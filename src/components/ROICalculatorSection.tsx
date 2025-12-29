@@ -15,7 +15,7 @@ export function ROICalculatorSection() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
   return (
-    <section className="relative py-24 px-6 bg-gradient-to-b from-transparent via-primary/5 to-transparent overflow-hidden">
+    <section id="roi-calculator" className="relative py-24 px-6 bg-gradient-to-b from-transparent via-primary/5 to-transparent overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
