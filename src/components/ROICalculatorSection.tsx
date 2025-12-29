@@ -91,15 +91,29 @@ export function ROICalculatorSection() {
                 />
               </div>
               
-                <div
-                  className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-white/95 backdrop-blur-md border-2 border-primary/20 shadow-2xl max-w-[200px] cursor-default z-20"
-                >
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2 h-2 rounded-full bg-primary" />
-                    <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Окупаемость</div>
-                  </div>
-                  <div className="text-3xl font-black text-primary drop-shadow-sm">3-6 мес.</div>
-                </div>
+                  <motion.div
+                    animate={{ y: [0, -15, 0] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    whileHover="hovered"
+                    className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-white/95 backdrop-blur-md border-2 border-primary/20 shadow-2xl max-w-[200px] cursor-default z-20 overflow-hidden group/badge"
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                      <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Окупаемость</div>
+                    </div>
+                    <div className="text-3xl font-black text-primary drop-shadow-sm">3-6 мес.</div>
+                    
+                    <div className="absolute bottom-0 left-0 w-full h-1.5 bg-primary/10">
+                      <motion.div 
+                        variants={{
+                          hovered: { width: "100%" }
+                        }}
+                        initial={{ width: "0%" }}
+                        transition={{ duration: 1, ease: "easeInOut" }}
+                        className="h-full bg-primary shadow-[0_0_12px_rgba(99,102,241,0.6)]"
+                      />
+                    </div>
+                  </motion.div>
             </motion.div>
 
         </div>
