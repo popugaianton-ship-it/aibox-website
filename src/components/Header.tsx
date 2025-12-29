@@ -26,22 +26,24 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault()
-    setIsMobileMenuOpen(false)
+  const performScroll = (href: string) => {
     const element = document.querySelector(href)
     if (element) {
-      const offset = 80
-      const bodyRect = document.body.getBoundingClientRect().top
-      const elementRect = element.getBoundingClientRect().top
-      const elementPosition = elementRect - bodyRect
-      const offsetPosition = elementPosition - offset
+      const headerOffset = 80
+      const elementPosition = element.getBoundingClientRect().top
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth",
+        behavior: "smooth"
       })
     }
+  }
+
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    setIsMobileMenuOpen(false)
+    setTimeout(() => performScroll(href), 10)
   }
 
   return (
@@ -128,15 +130,15 @@ export function Header() {
                   {link.name}
                 </a>
               ))}
-                <Button 
-                  variant="default" 
-                  className="w-full rounded-xl font-bold py-6 mt-4"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false)
-                    const element = document.querySelector("#roi-calculator")
-                    if (element) element.scrollIntoView({ behavior: "smooth" })
-                  }}
-                >
+                  <Button 
+                    variant="default" 
+                    className="w-full rounded-xl font-bold py-6 mt-4"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false)
+                      setTimeout(() => performScroll("#roi-calculator"), 10)
+                    }}
+                  >
+
                   Получить расчёт
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
