@@ -74,7 +74,7 @@ export function WorkStagesSection() {
                   </div>
                   <Icon className="w-8 h-8 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold mb-3 px-2 leading-tight">{stage.title}</h3>
+                  <h3 className="text-xl font-bold mb-3 px-2 leading-tight min-h-[3.5rem] flex items-center justify-center">{stage.title}</h3>
                 
                 <Button 
                   variant="ghost" 

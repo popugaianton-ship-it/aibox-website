@@ -110,15 +110,7 @@ export function ROICalculatorSection() {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-24 text-center text-sm text-muted-foreground"
-        >
-          <p className="font-mono">© 2024 Orchids AI. Измеримый результат для бизнеса.</p>
-        </motion.div>
+
       </div>
 
 

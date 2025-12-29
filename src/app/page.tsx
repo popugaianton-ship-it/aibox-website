@@ -16,8 +16,8 @@ export default function Home() {
         <HeroSection />
         <ProductsSection />
         <ConsultingSection />
-        <BenefitsSection />
         <WorkStagesSection />
+        <BenefitsSection />
         <ROICalculatorSection />
       </div>
     </>
