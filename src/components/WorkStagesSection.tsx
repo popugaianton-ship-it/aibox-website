@@ -9,26 +9,31 @@ const stages = [
   {
     icon: MessageSquare,
     title: "Короткое интервью",
+    duration: "1 день",
     description: "Первичный звонок для понимания ваших задач, текущих болей и желаемых результатов. Нам важно услышать, что именно мешает вашему бизнесу расти.",
   },
   {
     icon: Search,
     title: "Выявление проблемы",
+    duration: "3 дня",
     description: "Проводим аудит текущих процессов, находим узкие места и точки роста. Формируем список задач, которые принесут максимальный эффект при автоматизации.",
   },
   {
     icon: Lightbulb,
     title: "Формирование решения",
+    duration: "7 дней",
     description: "Подбираем стек технологий (LLM, N8n, кастомная разработка) и проектируем архитектуру. Вы получаете четкий план реализации с оценкой сроков и бюджета.",
   },
   {
     icon: Rocket,
     title: "Интеграция",
+    duration: "7 дней",
     description: "Разрабатываем и внедряем решение в вашу инфраструктуру. Настраиваем API, workflow-оркестрацию и обеспечиваем бесшовную работу всех компонентов.",
   },
   {
     icon: LifeBuoy,
     title: "Поддержка",
+    duration: "∞",
     description: "Обучаем команду работе с новыми инструментами, осуществляем техническое сопровождение и помогаем масштабировать решение по мере роста бизнеса.",
   },
 ]
@@ -55,6 +60,9 @@ export function WorkStagesSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 relative">
+          {/* Desktop Timeline Line */}
+          <div className="hidden md:block absolute top-8 left-0 w-full h-0.5 bg-primary/10 -z-0" />
+          
           {stages.map((stage, index) => {
             const Icon = stage.icon
             const isExpanded = expandedIndex === index
@@ -68,13 +76,18 @@ export function WorkStagesSection() {
                 transition={{ delay: index * 0.15, duration: 0.6 }}
                 className="relative z-10 flex flex-col items-center text-center group"
               >
-                <div className="w-16 h-16 rounded-2xl bg-white border-2 border-primary/20 flex items-center justify-center mb-6 group-hover:border-primary group-hover:shadow-lg group-hover:shadow-primary/20 transition-all duration-300 relative">
+                <div className="w-16 h-16 rounded-2xl bg-white border-2 border-primary/20 flex items-center justify-center mb-6 group-hover:border-primary group-hover:shadow-lg group-hover:shadow-primary/20 transition-all duration-300 relative bg-white">
                   <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">
                     {index + 1}
                   </div>
                   <Icon className="w-8 h-8 text-primary" />
                 </div>
-                  <h3 className="text-xl font-bold mb-3 px-2 leading-tight min-h-[3.5rem] flex items-center justify-center">{stage.title}</h3>
+                
+                <div className="mb-2 px-3 py-1 rounded-full bg-primary/5 text-primary text-xs font-bold border border-primary/10">
+                  {stage.duration}
+                </div>
+
+                <h3 className="text-xl font-bold mb-3 px-2 leading-tight min-h-[3.5rem] flex items-center justify-center">{stage.title}</h3>
                 
                 <Button 
                   variant="ghost" 
@@ -106,3 +119,4 @@ export function WorkStagesSection() {
     </section>
   )
 }
+
