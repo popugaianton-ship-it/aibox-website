@@ -12,45 +12,13 @@ import Image from "next/image"
 
 export function HeroSection() {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const { clientX, clientY } = e
-    const { innerWidth, innerHeight } = window
-    setMousePosition({
-      x: (clientX / innerWidth - 0.5) * 20,
-      y: (clientY / innerHeight - 0.5) * 20,
-    })
-  }
 
   return (
     <section 
-      onMouseMove={handleMouseMove}
       className="relative min-h-screen flex items-center justify-center px-6 py-20 overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
       
-      {/* Interactive Background Elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(15)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full bg-primary/5"
-            animate={{
-              x: mousePosition.x * (i % 5 + 1) * 0.5,
-              y: mousePosition.y * (i % 5 + 1) * 0.5,
-            }}
-            style={{
-              width: Math.random() * 300 + 50,
-              height: Math.random() * 300 + 50,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              filter: "blur(60px)",
-            }}
-          />
-        ))}
-      </div>
-
       <div className="relative max-w-7xl mx-auto w-full flex flex-col items-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -91,29 +91,15 @@ export function ROICalculatorSection() {
                 />
               </div>
               
-              <motion.div
-                animate={{ 
-                  y: [0, -10, 0],
-                  scale: [1, 1.02, 1]
-                }}
-                transition={{ duration: 3, repeat: Infinity }}
-                whileHover={{ scale: 1.1, rotate: -2 }}
-                className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-white/95 backdrop-blur-md border-2 border-primary/20 shadow-2xl max-w-[200px] cursor-default z-20"
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-2 h-2 rounded-full bg-primary animate-ping" />
-                  <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Окупаемость</div>
+                <div
+                  className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-white/95 backdrop-blur-md border-2 border-primary/20 shadow-2xl max-w-[200px] cursor-default z-20"
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-2 h-2 rounded-full bg-primary" />
+                    <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Окупаемость</div>
+                  </div>
+                  <div className="text-3xl font-black text-primary drop-shadow-sm">3-6 мес.</div>
                 </div>
-                <div className="text-3xl font-black text-primary drop-shadow-sm">3-6 мес.</div>
-                <div className="mt-3 h-2 w-full bg-primary/10 rounded-full overflow-hidden">
-                  <motion.div 
-                    initial={{ width: 0 }}
-                    whileInView={{ width: "100%" }}
-                    transition={{ duration: 2, delay: 0.8, ease: "easeOut" }}
-                    className="h-full bg-gradient-to-r from-primary to-accent"
-                  />
-                </div>
-              </motion.div>
             </motion.div>
 
         </div>
