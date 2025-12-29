@@ -1,7 +1,9 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { MessageSquare, Search, Lightbulb, Rocket, LifeBuoy, Clock } from "lucide-react"
+import { useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { MessageSquare, Search, Lightbulb, Rocket, LifeBuoy, ChevronDown, ChevronUp } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 const stages = [
   {
@@ -32,6 +34,8 @@ const stages = [
 ]
 
 export function WorkStagesSection() {
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
+
   return (
     <section className="relative py-10 md:py-24 px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
@@ -51,11 +55,10 @@ export function WorkStagesSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 relative">
-          {/* Connecting line for desktop */}
-          <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-primary/10 -translate-y-12 z-0" />
-          
           {stages.map((stage, index) => {
             const Icon = stage.icon
+            const isExpanded = expandedIndex === index
+            
             return (
               <motion.div
                 key={index}
@@ -72,31 +75,33 @@ export function WorkStagesSection() {
                   <Icon className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 px-2 leading-tight">{stage.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {stage.description}
-                </p>
+                
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="mb-3 text-primary hover:text-primary hover:bg-primary/10"
+                  onClick={() => setExpandedIndex(isExpanded ? null : index)}
+                >
+                  {isExpanded ? "Скрыть" : "Подробнее"}
+                  {isExpanded ? <ChevronUp className="w-4 h-4 ml-1" /> : <ChevronDown className="w-4 h-4 ml-1" />}
+                </Button>
+
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.p
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      className="text-sm text-muted-foreground leading-relaxed overflow-hidden"
+                    >
+                      {stage.description}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
               </motion.div>
             )
           })}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="mt-20 p-6 md:p-8 rounded-3xl bg-primary/5 border-2 border-primary/10 flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left"
-        >
-          <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <Clock className="w-7 h-7 text-primary" />
-          </div>
-          <div>
-            <h4 className="text-xl font-bold mb-1">Срок реализации</h4>
-            <p className="text-muted-foreground">
-              Работа от <span className="font-bold text-foreground">2 недель до нескольких месяцев</span> в зависимости от сложности разработки.
-            </p>
-          </div>
-        </motion.div>
       </div>
     </section>
   )

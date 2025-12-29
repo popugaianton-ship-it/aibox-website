@@ -1,24 +1,11 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Database, MessageSquare, TrendingUp, FileText, Brain, Shield } from "lucide-react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { MessageSquare, TrendingUp, FileText, Brain, Shield } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import Image from "next/image"
 
 const products = [
-  {
-    icon: Database,
-    title: "Работа с данными и аналитика",
-    description: "Разбираем ваши данные так, чтобы было понятно",
-    details: "Превращаем груды данных в понятную картину. Задаёте вопрос простым языком — получаете ответ.",
-    features: [
-      "Вопросы к данным на обычном языке",
-      "Безопасное хранение внутри компании",
-      "Чистка и подготовка данных",
-    ],
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-2-1766243998824.jpg?width=1200&height=1200&resize=contain",
-  },
   {
     icon: TrendingUp,
     title: "Операционная эффективность",
@@ -27,22 +14,22 @@ const products = [
     features: [
       "Прогноз продаж на основе истории",
       "Умное управление запасами",
-      "Мониторинг цен конкурентов",
+      "Мониториринг цен конкурентов",
     ],
     image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-3-1766243998825.jpg?width=1200&height=1200&resize=contain",
   },
-    {
-      icon: MessageSquare,
-      title: "Клиентский сервис и продажи",
-      description: "Помогаем клиентам быстрее и качественнее закрывать сделки",
-      details: "AI-помощник берёт на себя рутину: отвечает на вопросы, находит лучшие решения, подсказывает менеджерам.",
-      features: [
-        "Автоматические ответы клиентам 24/7",
-        "Сортировка и приоритизация обращений",
-        "Подсказки для менеджеров в реальном времени",
-      ],
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-21-.-2025-.-17_18_44-1766350492066.png?width=8000&height=8000&resize=contain",
-    },
+  {
+    icon: MessageSquare,
+    title: "Клиентский сервис и продажи",
+    description: "Помогаем клиентам быстрее и качественнее закрывать сделки",
+    details: "AI-помощник берёт на себя рутину: отвечает на вопросы, находит лучшие решения, подсказывает менеджерам.",
+    features: [
+      "Автоматические ответы клиентам 24/7",
+      "Сортировка и приоритизация обращений",
+      "Подсказки для менеджеров в реальном времени",
+    ],
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-21-.-2025-.-17_18_44-1766350492066.png?width=8000&height=8000&resize=contain",
+  },
   {
     icon: FileText,
     title: "Эффективность в рабочих процессах",
@@ -65,6 +52,7 @@ const products = [
       "Автоматическая оценка менеджеров",
       "Отчёт болей пользователей",
     ],
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-2-1766243998824.jpg?width=1200&height=1200&resize=contain",
   },
 ]
 
