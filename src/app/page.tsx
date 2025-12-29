@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/HeroSection"
 import { ProductsSection } from "@/components/ProductsSection"
 import { ConsultingSection } from "@/components/ConsultingSection"
 import { BenefitsSection } from "@/components/BenefitsSection"
+import { WorkStagesSection } from "@/components/WorkStagesSection"
 import { ROICalculatorSection } from "@/components/ROICalculatorSection"
 import { AnimatedBackground } from "@/components/AnimatedBackground"
 import { FloatingElements } from "@/components/FloatingElements"
@@ -16,6 +17,7 @@ export default function Home() {
         <ProductsSection />
         <ConsultingSection />
         <BenefitsSection />
+        <WorkStagesSection />
         <ROICalculatorSection />
       </div>
     </>
