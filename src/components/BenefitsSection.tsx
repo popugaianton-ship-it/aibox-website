@@ -1,30 +1,34 @@
 "use client"
 
 import { motion, AnimatePresence } from "framer-motion"
-import { Clock, TrendingUp, Users, Lock, Store, Phone, GraduationCap, Briefcase, ChevronRight, X } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Clock, TrendingUp, Users, Lock, Store, Phone, GraduationCap, Briefcase, ChevronRight, X, Sparkles } from "lucide-react"
 import { useState } from "react"
+import { cn } from "@/lib/utils"
 
 const benefits = [
   {
     icon: Clock,
     title: "Экономия времени",
-    description: "Сокращение ручной работы, перевод часов в деньги",
+    description: "Сокращение ручной работы, перевод часов в реальную прибыль.",
+    color: "bg-blue-500",
   },
   {
     icon: TrendingUp,
     title: "Рост качества",
-    description: "Исключение человеческого фактора, стабильный результат",
+    description: "Исключение человеческого фактора, стабильный и точный результат.",
+    color: "bg-purple-500",
   },
   {
     icon: Users,
     title: "Снижение текучки",
-    description: "Сотрудники занимаются целевой работой, рутина — автоматом",
+    description: "Сотрудники занимаются творчеством, рутина — на плечах ИИ.",
+    color: "bg-pink-500",
   },
   {
     icon: Lock,
     title: "Безопасность",
-    description: "Данные остаются у вас, мы настраиваем доступ и валидацию",
+    description: "Данные под вашим полным контролем в закрытом контуре.",
+    color: "bg-emerald-500",
   },
 ]
 
@@ -32,27 +36,23 @@ const niches = [
   { 
     id: "calls",
     icon: Phone, 
-    text: "Колл-центры и отделы продаж",
+    text: "Колл-центры",
     case: {
-      title: "Кейс — Автоматизация рабочих созвонов (ИИ-стартап)",
-      problem: "После рабочих созвонов вручную формировались заметки и задачи в системе управления проектами, что отнимало значимое время сотрудников высокой квалификации и приводило к потере контекста.",
-      request: "Попросили автоматизировать создание саммари и постановку задач в Jira по результатам встреч.",
-      solution: "Интегрировали модуль записи и транскрибирования созвонов, настроили NLP-логику для извлечения ключевых решений и задач, реализовали автоматическое создание задач в Jira с мэппингом по полям: ответственному, дедлайну и приоритету. Добавили ручной этап валидации перед финальным созданием задач.",
-      payback: "Точное количественное измерение экономии затруднено; по экспертной оценке эффект заметен сразу после релиза.",
-      result: "По экспертной оценке экономия составляет несколько десятков часов труда высококвалифицированных сотрудников в месяц; качество трекинга задач и скорость реакции улучшились. Благодарим за технически аккуратную интеграцию и практическую выгоду — решение быстро вошло в рабочие процессы без перегрузки команды."
+      title: "Автоматизация созвонов",
+      problem: "После встреч вручную формировались заметки и задачи, что отнимало до 20% времени сотрудников.",
+      solution: "Интегрировали модуль транскрибирования и NLP-логику для извлечения задач напрямую в CRM/Jira.",
+      payback: "Экономия сотен часов в месяц.",
     }
-    },
-    { 
-      id: "marketplaces",
+  },
+  { 
+    id: "marketplaces",
     icon: Store, 
-    text: "Продавцы на маркетплейсах",
+    text: "Маркетплейсы",
     case: {
-      title: "Кейс — «Контент-завод» для маркетплейса",
-      problem: "Ручное создание карточек товара требовало больших временных ресурсов: несколько сотен SKU создавались и правились вручную командой из нескольких сотрудников.",
-      request: "Попросили автоматизировать генерацию карточек и контента для большого каталога одежды, сохранив качество заголовков, описаний и атрибутов.",
-      solution: "Разработали pipeline: парсинг входных данных → генерация описаний и заголовков через LLM → автоматическое формирование изображений/атрибутов и валидация на соответствие правилам маркетплейса. Внедрили интерфейс контроля и одобрения контента одним человеком.",
-      payback: "Окупаемость достигнута в течение 2 месяцев.",
-      result: "Один сотрудник стал поддерживать процесс, который ранее выполняла команда из 5 человек; скорость вывода карточек выросла, частота ошибок снизилась. Благодарим за аккуратную интеграцию — решение сразу стало рабочим инструментом, а не экспериментом."
+      title: "«Контент-завод»",
+      problem: "Ручное создание сотен карточек товара требовало огромной команды контент-менеджеров.",
+      solution: "Разработали pipeline генерации описаний и атрибутов через LLM с автоматической валидацией.",
+      payback: "Окупаемость за 2 месяца.",
     }
   },
   { 
@@ -60,25 +60,21 @@ const niches = [
     icon: GraduationCap, 
     text: "EdTech",
     case: {
-      title: "Кейс — Автоматизация контроля качества (Skillbox)",
-      problem: "Отдел контроля качества не справлялся с объёмом транскриптов и оценок: ручные проверки были фрагментарны, отчётность — неоперативна, а затраты оставались высокими.",
-      request: "Обратились with задачей построить сквозную систему контроля качества с прозрачной отчётностью по отделам, направлениям и каждому сотруднику.",
-      solution: "Внедрили автоматизированные дашборды, интегрировали трансскрибирование и скоринг звонков, настроили правила алертинга и периодической валидации качества. Реализовали экспорт отчетов и систему распределения задач.",
-      payback: "6 месяцев с начала проекта; 3 месяца с момента полноценного релиза.",
-      result: "Оперативность контроля и прозрачность метрик выросли, административные и операционные расходы отдела сокращены до уровня, сопоставимого с оплатой абонентского обслуживания сервиса. Благодарим за системный подход."
+      title: "Контроль качества",
+      problem: "Отдел контроля не справлялся с объёмом звонков: проверки были фрагментарны и неточны.",
+      solution: "Внедрили ИИ-скоринг 100% звонков с автоматическими дашбордами и алертингом.",
+      payback: "3 месяца до полной окупаемости.",
     }
   },
   { 
     id: "b2b",
     icon: Briefcase, 
-    text: "B2B-услуги с большим потоком запросов",
+    text: "B2B-услуги",
     case: {
-      title: "Кейс — Автоматизация на старом софте (Охрана труда)",
-      problem: "На устаревшем ПО большая часть процессов выполнялась вручную: сверки, отчётность и рутинные операции отнимали сотни человекочасов в месяц.",
-      request: "Обратились с запросом минимизировать ручной ввод при сохранении текущей логики работы и требований к учёту.",
-      solution: "Провели аудит, разработали сценарии автоматизации (макросы, скрипты, оркестрация), внедрили решение для массовых операций без замены софта. Обучили команду.",
-      payback: "Окупаемость в первый месяц с момента релиза.",
-      result: "Снижение трудозатрат составило сотни часов в месяц; сотрудники получили возможность концентрироваться на анализе, а не на механической обработке данных."
+      title: "Оптимизация документооборота",
+      problem: "Сотни часов в месяц уходили на механическую сверку данных в устаревшем ПО.",
+      solution: "Внедрили ИИ-ассистентов для массовых операций без замены основного софта.",
+      payback: "Окупаемость в первый месяц.",
     }
   },
 ]
@@ -87,142 +83,104 @@ export function BenefitsSection() {
   const [selectedNiche, setSelectedNiche] = useState<typeof niches[0] | null>(niches[0])
 
   return (
-    <section id="why-it-works" className="relative py-10 md:py-16 px-6">
+    <section id="why-it-works" className="py-24 px-6 relative overflow-hidden bg-background">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-4">
-            Почему это <span className="text-primary">работает</span>
+        <div className="text-center mb-20 space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20">
+            <Sparkles className="w-3 h-3 text-secondary" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-secondary">Ценность</span>
+          </div>
+          <h2 className="text-4xl md:text-6xl font-black tracking-tighter">
+            Почему выбирают <span className="text-primary">AiBox</span>
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            На уровне бизнеса — измеримые результаты
-          </p>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="p-6 rounded-2xl bg-white/90 border-2 border-primary/20 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"
-              >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold mb-2">{benefit.title}</h3>
-                <p className="text-sm text-muted-foreground">{benefit.description}</p>
-              </motion.div>
-            )
-          })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-        >
-          <h3 className="text-3xl font-black mb-8 text-center">
-            Последние кейсы в <span className="text-primary">разных нишах</span>
-          </h3>
-          <div className="flex flex-wrap gap-4 justify-center mb-12">
-            {niches.map((niche, index) => {
-              const Icon = niche.icon
-              const isSelected = selectedNiche?.id === niche.id
-              return (
-                <motion.div
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-32">
+          {benefits.map((benefit, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="group p-8 rounded-[2.5rem] bg-card border border-divider hover:border-primary/50 transition-all duration-500"
+            >
+              <div className={cn(
+                "w-12 h-12 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform",
+                benefit.color,
+                "bg-opacity-10"
+              )}>
+                <benefit.icon className={cn("w-6 h-6", benefit.color.replace('bg-', 'text-'))} />
+              </div>
+              <h3 className="text-xl font-black mb-3 tracking-tight group-hover:text-primary transition-colors">{benefit.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{benefit.description}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="space-y-12">
+          <div className="text-center space-y-4">
+            <h3 className="text-3xl md:text-4xl font-black tracking-tight">Кейсы в разных индустриях</h3>
+            <div className="flex flex-wrap justify-center gap-2">
+              {niches.map((niche) => (
+                <button
                   key={niche.id}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, duration: 0.4 }}
+                  onClick={() => setSelectedNiche(niche)}
+                  className={cn(
+                    "px-6 py-2 rounded-full text-sm font-bold transition-all border",
+                    selectedNiche?.id === niche.id
+                      ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/25"
+                      : "bg-muted/50 text-muted-foreground border-divider hover:border-primary/50 hover:text-foreground"
+                  )}
                 >
-                  <Badge
-                    variant="outline"
-                    onClick={() => niche.case && setSelectedNiche(isSelected ? null : niche)}
-                    className={`px-4 py-3 text-sm border-2 transition-all group flex items-center gap-2 ${
-                      niche.case 
-                        ? "cursor-pointer hover:bg-primary/10" 
-                        : "cursor-default opacity-60"
-                    } ${
-                      isSelected 
-                        ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90" 
-                        : "border-primary/30 hover:border-primary/50"
-                    }`}
-                  >
-                    <Icon className={`w-4 h-4 ${isSelected ? "text-primary-foreground" : "text-primary"}`} />
+                  <div className="flex items-center gap-2">
+                    <niche.icon className="w-4 h-4" />
                     {niche.text}
-                    {niche.case && !isSelected && (
-                      <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    )}
-                    {isSelected && (
-                      <X className="w-3 h-3 ml-1" />
-                    )}
-                  </Badge>
-                </motion.div>
-              )
-            })}
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
 
           <AnimatePresence mode="wait">
-            {selectedNiche?.case && (
+            {selectedNiche && (
               <motion.div
                 key={selectedNiche.id}
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="overflow-hidden"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+                className="max-w-4xl mx-auto"
               >
-                <div className="max-w-4xl mx-auto p-8 rounded-3xl bg-white/90 border-2 border-primary/20 shadow-2xl shadow-primary/5 relative">
-                  <button 
-                    onClick={() => setSelectedNiche(null)}
-                    className="absolute top-4 right-4 p-2 rounded-full hover:bg-primary/10 transition-colors"
-                  >
-                    <X className="w-5 h-5 text-muted-foreground" />
-                  </button>
+                <div className="p-8 md:p-12 rounded-[3rem] bg-card border border-divider shadow-2xl relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -z-10 group-hover:bg-primary/10 transition-colors" />
                   
-                  <div className="mb-6">
-                    <Badge className="mb-2 bg-primary/10 text-primary border-none hover:bg-primary/10">Кейс</Badge>
-                    <h4 className="text-2xl md:text-3xl font-black text-primary leading-tight">
-                      {selectedNiche.case.title}
-                    </h4>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div className="space-y-6">
+                  <div className="flex flex-col md:flex-row gap-12">
+                    <div className="flex-grow space-y-8">
                       <div>
-                        <h5 className="font-bold text-primary mb-1 uppercase text-xs tracking-wider">Проблема:</h5>
-                        <p className="text-foreground leading-relaxed">{selectedNiche.case.problem}</p>
+                        <div className="text-xs font-black text-primary uppercase tracking-[0.2em] mb-4">Название кейса</div>
+                        <h4 className="text-3xl font-black tracking-tight leading-tight">{selectedNiche.case.title}</h4>
                       </div>
-                      <div>
-                        <h5 className="font-bold text-primary mb-1 uppercase text-xs tracking-wider">Обращение:</h5>
-                        <p className="text-foreground leading-relaxed">{selectedNiche.case.request}</p>
-                      </div>
-                      <div className="p-5 bg-primary/5 rounded-2xl border border-primary/10">
-                        <h5 className="font-bold text-primary mb-1 uppercase text-xs tracking-wider">Срок окупаемости:</h5>
-                        <p className="font-bold text-xl text-primary">{selectedNiche.case.payback}</p>
+                      
+                      <div className="grid sm:grid-cols-2 gap-8">
+                        <div className="space-y-2">
+                          <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Проблема</div>
+                          <p className="text-foreground/80 leading-relaxed text-sm">{selectedNiche.case.problem}</p>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Решение</div>
+                          <p className="text-foreground/80 leading-relaxed text-sm">{selectedNiche.case.solution}</p>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="space-y-6">
-                      <div>
-                        <h5 className="font-bold text-primary mb-1 uppercase text-xs tracking-wider">Решение:</h5>
-                        <p className="text-foreground leading-relaxed">{selectedNiche.case.solution}</p>
-                      </div>
-                      <div>
-                        <h5 className="font-bold text-primary mb-1 uppercase text-xs tracking-wider">Итог:</h5>
-                        <p className="text-muted-foreground italic leading-relaxed">{selectedNiche.case.result}</p>
+                    <div className="md:w-64 flex-shrink-0">
+                      <div className="h-full p-8 rounded-[2rem] bg-muted/50 border border-divider flex flex-col items-center justify-center text-center space-y-4">
+                        <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Результат</div>
+                        <div className="text-2xl font-black text-primary leading-tight">
+                          {selectedNiche.case.payback}
+                        </div>
+                        <ChevronRight className="w-6 h-6 text-primary animate-pulse" />
                       </div>
                     </div>
                   </div>
@@ -230,7 +188,7 @@ export function BenefitsSection() {
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -1,9 +1,9 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { MessageSquare, TrendingUp, FileText, Brain, Shield } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { MessageSquare, TrendingUp, FileText, Brain, Shield, ChevronRight } from "lucide-react"
 import Image from "next/image"
+import { cn } from "@/lib/utils"
 
 const products = [
   {
@@ -17,6 +17,7 @@ const products = [
       "Мониториринг цен конкурентов",
     ],
     image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-3-1766243998825.jpg?width=1200&height=1200&resize=contain",
+    color: "bg-blue-500",
   },
   {
     icon: MessageSquare,
@@ -29,6 +30,7 @@ const products = [
       "Подсказки для менеджеров в реальном времени",
     ],
     image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-21-.-2025-.-17_18_44-1766350492066.png?width=8000&height=8000&resize=contain",
+    color: "bg-purple-500",
   },
   {
     icon: FileText,
@@ -41,6 +43,7 @@ const products = [
       "Автоматизация постановки задач по итогам созвонов",
     ],
     image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/Gemini_Generated_Image_iv0rtyiv0rtyiv0r-1766328372392.png?width=8000&height=8000&resize=contain",
+    color: "bg-pink-500",
   },
   {
     icon: Shield,
@@ -53,120 +56,107 @@ const products = [
       "Отчёт болей пользователей",
     ],
     image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/photo_2025-12-20_17-31-45-2-1766243998824.jpg?width=1200&height=1200&resize=contain",
+    color: "bg-cyan-500",
   },
 ]
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-}
-
 export function ProductsSection() {
   return (
-    <section id="products" className="relative py-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
-          <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">
-            <Brain className="w-3 h-3 mr-1" />
-            Готовые решения
-          </Badge>
-          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-4">
-            Наши <span className="text-primary">продукты</span>
-          </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Конкретные решения для вашего бизнеса — не концепты, а рабочие инструменты
-          </p>
-        </motion.div>
+    <section id="products" className="py-24 px-6 relative overflow-hidden">
+      {/* Decorative blobs */}
+      <div className="absolute top-1/4 -right-20 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -left-20 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none" />
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="space-y-32"
-        >
-          {products.map((product, index) => {
-            const Icon = product.icon
-            const isEven = index % 2 === 0
-            
-            return (
-              <motion.div 
-                key={index} 
-                variants={itemVariants}
-                className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
-              >
-                <div className="flex-1 space-y-6">
-                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
-                    <Icon className="w-8 h-8 text-primary" />
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col items-center text-center mb-24 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="px-4 py-1.5 rounded-full bg-muted border border-border text-xs font-black tracking-widest text-primary uppercase"
+          >
+            Наши продукты
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-6xl font-black tracking-tighter"
+          >
+            Готовые <span className="text-primary">ИИ-инструменты</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
+          >
+            Мы создали базу решений, которые внедряются за считанные дни и приносят результат с первой недели.
+          </motion.p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {products.map((product, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="group relative"
+            >
+              <div className="relative h-full bg-card hover:bg-muted/30 border border-divider rounded-[2.5rem] p-8 transition-all duration-500 overflow-hidden flex flex-col">
+                {/* Background glow on hover */}
+                <div className={cn(
+                  "absolute -top-24 -right-24 w-48 h-48 rounded-full blur-[80px] opacity-0 group-hover:opacity-20 transition-opacity duration-500",
+                  product.color
+                )} />
+
+                <div className="flex items-start justify-between mb-8">
+                  <div className={cn(
+                    "w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg transition-transform duration-500 group-hover:scale-110",
+                    product.color,
+                    "bg-opacity-10"
+                  )}>
+                    <product.icon className={cn("w-7 h-7", product.color.replace('bg-', 'text-'))} />
                   </div>
-                  <h3 className="text-3xl font-black tracking-tight">{product.title}</h3>
-                  <p className="text-xl text-foreground font-medium leading-snug">
-                    {product.description}
-                  </p>
+                  <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:translate-x-1 transition-transform" />
+                </div>
+
+                <div className="space-y-4 flex-grow">
+                  <h3 className="text-2xl font-black tracking-tight group-hover:text-primary transition-colors">
+                    {product.title}
+                  </h3>
                   <p className="text-muted-foreground leading-relaxed">
                     {product.details}
                   </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  
+                  <div className="pt-6 space-y-3">
                     {product.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 flex-shrink-0">
-                          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        </div>
-                        <span className="text-sm text-muted-foreground font-medium">{feature}</span>
-                      </li>
+                      <div key={i} className="flex items-center gap-3 text-sm font-semibold text-foreground/80">
+                        <div className={cn("w-1.5 h-1.5 rounded-full", product.color)} />
+                        {feature}
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
 
                 {product.image && (
-                  <div className="flex-1 w-full">
-                    <div className="relative group">
-                      <div className="absolute -inset-4 bg-primary/20 rounded-[2.5rem] blur-2xl group-hover:bg-primary/30 transition-colors duration-500" />
-                      <div className="relative rounded-[2rem] overflow-hidden border-2 border-primary/20 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
-                        <Image 
-                          src={product.image}
-                          alt={product.title}
-                          width={800}
-                          height={600}
-                          className="w-full h-auto"
-                        />
-                      </div>
-                    </div>
+                  <div className="mt-10 relative rounded-2xl overflow-hidden border border-divider shadow-inner group-hover:border-primary/20 transition-colors">
+                    <Image
+                      src={product.image}
+                      alt={product.title}
+                      width={600}
+                      height={400}
+                      className="w-full h-48 object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100"
+                    />
                   </div>
                 )}
-                
-                {!product.image && (
-                  <div className="flex-1 w-full bg-muted/30 rounded-[2rem] border-2 border-dashed border-primary/20 flex items-center justify-center min-h-[300px]">
-                    <Icon className="w-20 h-20 text-primary/20" />
-                  </div>
-                )}
-              </motion.div>
-            )
-          })}
-        </motion.div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   )

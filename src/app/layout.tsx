@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Montserrat } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { VisualEditsMessenger } from "orchids-visual-edits";
 import Script from "next/script";
 
@@ -27,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru">
+    <html lang="ru" suppressHydrationWarning>
       <body
         className={`${montserrat.variable} ${jetbrainsMono.variable} antialiased`}
       >
@@ -37,8 +38,15 @@ export default function RootLayout({
           strategy="afterInteractive"
           data-orchids-project-id="0479d21e-42f2-4619-a1f7-852d2b2f2adc"
         />
-        {children}
-        <VisualEditsMessenger />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+          <VisualEditsMessenger />
+        </ThemeProvider>
       </body>
     </html>
   );
