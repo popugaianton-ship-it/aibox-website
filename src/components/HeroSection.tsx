@@ -73,7 +73,7 @@ export function HeroSection() {
 
             <Button
               size="lg"
-              className="w-full sm:w-auto text-lg px-8 py-7 bg-primary text-primary-foreground font-bold rounded-2xl shadow-xl shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.02] transition-all"
+              className="w-full sm:w-auto text-lg px-8 py-7 bg-primary text-primary-foreground font-bold rounded-2xl shadow-xl shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.02] transition-all !whitespace-pre-line"
               onClick={() => setIsDialogOpen(true)}>Бесплатный аудит
 
 
