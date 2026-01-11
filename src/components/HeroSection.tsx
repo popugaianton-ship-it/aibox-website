@@ -56,10 +56,10 @@ export function HeroSection() {
             </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.8 }}
-                className="text-lg md:text-xl text-muted-foreground mx-auto leading-relaxed font-medium max-w-3xl">
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+              className="text-lg md:text-xl text-muted-foreground mx-auto leading-relaxed font-medium max-w-3xl">
                 AiBox внедряет передовые ИИ-решения для ритейла, эдтеха и финтеха. Мы не просто пишем код — мы создаем измеримую прибыль.
               </motion.p>
           </div>
@@ -74,9 +74,9 @@ export function HeroSection() {
             <Button
               size="lg"
               className="w-full sm:w-auto text-lg px-8 py-7 bg-primary text-primary-foreground font-bold rounded-2xl shadow-xl shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.02] transition-all"
-              onClick={() => setIsDialogOpen(true)}>
+              onClick={() => setIsDialogOpen(true)}>Бесплатный аудит
 
-              Начать сейчас
+
             </Button>
             <Button
               variant="outline"
