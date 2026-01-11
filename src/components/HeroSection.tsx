@@ -100,7 +100,7 @@ export function HeroSection() {
             {[
             { label: "ROI", value: "300%+" },
             { label: "Точность", value: "95.4%" },
-            { label: "Экономия", value: "\u0434\u043E 40%" },
+            { label: "Экономия", value: "\u043E\u0442 20%" },
             { label: "Внедрение", value: "14 дн." }].
             map((stat, i) =>
             <div key={i} className="flex flex-col items-center">
