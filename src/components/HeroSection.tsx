@@ -55,14 +55,13 @@ export function HeroSection() {
               уже наступило.
             </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-              className="text-lg md:text-xl text-muted-foreground mx-auto leading-relaxed font-medium !whitespace-pre-line !w-[672px] !h-[98px] !max-w-2xl">
-              AiBox внедряет передовые ИИ-решения для ритейла, эдтеха и финтеха. Мы не просто пишем код — мы создаем измеримую прибыль.
-
-            </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.8 }}
+                className="text-lg md:text-xl text-muted-foreground mx-auto leading-relaxed font-medium max-w-3xl">
+                AiBox внедряет передовые ИИ-решения для ритейла, эдтеха и финтеха. Мы не просто пишем код — мы создаем измеримую прибыль.
+              </motion.p>
           </div>
 
           {/* Actions */}
