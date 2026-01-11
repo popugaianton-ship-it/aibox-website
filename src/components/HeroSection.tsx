@@ -1,21 +1,21 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { ArrowRight, Sparkles, ChevronRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { useState } from "react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
+import { motion } from "framer-motion";
+import { ArrowRight, Sparkles, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 export function HeroSection() {
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   return (
-    <section 
-      className="relative min-h-screen flex items-center justify-center px-6 pt-32 pb-20 overflow-hidden"
-    >
+    <section
+      className="relative min-h-screen flex items-center justify-center px-6 pt-32 pb-20 overflow-hidden">
+
       {/* Background Ornaments */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] animate-pulse" />
@@ -30,8 +30,8 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="group cursor-pointer"
-          >
+            className="group cursor-pointer">
+
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted/50 border border-border hover:border-primary/50 transition-colors backdrop-blur-sm">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
               <span className="text-xs font-semibold text-foreground/80">Новое: AI-аудит бизнес-процессов 2026</span>
@@ -45,8 +45,8 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.8 }}
-              className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter leading-[0.9]"
-            >
+              className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter leading-[0.9]">
+
               Будущее <br />
               <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent inline-block">
                 вашего бизнеса
@@ -59,9 +59,9 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-medium"
-            >
-              AiBox внедряет передовые ИИ-решения для ритейла и финтеха. Мы не просто пишем код — мы создаем измеримую прибыль.
+              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-medium">
+              AiBox внедряет передовые ИИ-решения для ритейла, эдтеха и финтеха. Мы не просто пишем код — мы создаем измеримую прибыль.
+
             </motion.p>
           </div>
 
@@ -70,13 +70,13 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
-          >
+            className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+
             <Button
               size="lg"
               className="w-full sm:w-auto text-lg px-8 py-7 bg-primary text-primary-foreground font-bold rounded-2xl shadow-xl shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.02] transition-all"
-              onClick={() => setIsDialogOpen(true)}
-            >
+              onClick={() => setIsDialogOpen(true)}>
+
               Начать сейчас
             </Button>
             <Button
@@ -84,9 +84,9 @@ export function HeroSection() {
               size="lg"
               className="w-full sm:w-auto text-lg px-8 py-7 rounded-2xl border-divider hover:bg-muted/50 font-bold transition-all"
               onClick={() => {
-                document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
-              }}
-            >
+                document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+              }}>
+
               Смотреть кейсы
             </Button>
           </motion.div>
@@ -96,19 +96,19 @@ export function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7, duration: 1 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12 border-t border-divider w-full max-w-4xl"
-          >
+            className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12 border-t border-divider w-full max-w-4xl">
+
             {[
-              { label: "ROI", value: "300%+" },
-              { label: "Точность", value: "99.9%" },
-              { label: "Экономия", value: "40%" },
-              { label: "Внедрение", value: "14 дн." },
-            ].map((stat, i) => (
-              <div key={i} className="flex flex-col items-center">
+            { label: "ROI", value: "300%+" },
+            { label: "Точность", value: "99.9%" },
+            { label: "Экономия", value: "40%" },
+            { label: "Внедрение", value: "14 дн." }].
+            map((stat, i) =>
+            <div key={i} className="flex flex-col items-center">
                 <span className="text-2xl md:text-3xl font-black text-foreground">{stat.value}</span>
                 <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{stat.label}</span>
               </div>
-            ))}
+            )}
           </motion.div>
         </div>
       </div>
@@ -138,6 +138,6 @@ export function HeroSection() {
           </form>
         </DialogContent>
       </Dialog>
-    </section>
-  )
+    </section>);
+
 }
