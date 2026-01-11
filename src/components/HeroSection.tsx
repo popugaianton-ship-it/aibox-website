@@ -104,7 +104,7 @@ export function HeroSection() {
             { label: "Внедрение", value: "14 дн." }].
             map((stat, i) =>
             <div key={i} className="flex flex-col items-center">
-                <span className="text-2xl md:text-3xl font-black text-foreground">{stat.value}</span>
+                <span className="text-2xl md:text-3xl font-black text-foreground !whitespace-pre-line">{stat.value}</span>
                 <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{stat.label}</span>
               </div>
             )}
