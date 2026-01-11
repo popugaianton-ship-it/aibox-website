@@ -99,7 +99,7 @@ export function HeroSection() {
 
             {[
             { label: "ROI", value: "300%+" },
-            { label: "Точность", value: "99.9%" },
+            { label: "Точность", value: "95.4%" },
             { label: "Экономия", value: "40%" },
             { label: "Внедрение", value: "14 дн." }].
             map((stat, i) =>
