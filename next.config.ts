@@ -6,7 +6,6 @@ const loaderPath = require.resolve('orchids-visual-edits/loader.js');
 
     const nextConfig: NextConfig = {
       output: 'export',
-      assetPrefix: process.env.NODE_ENV === 'production' ? 'https://aiboxinc.ru' : '',
     images: {
       unoptimized: true,
       remotePatterns: [
